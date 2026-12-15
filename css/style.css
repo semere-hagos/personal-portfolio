@@ -1,102 +1,161 @@
+
+/* =====================================
+   1. GENERAL SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #333333;
+    line-height: 1.6;
+}
+
+/* =====================================
+   2. HEADER AND NAVIGATION
+===================================== */
+
 header {
-   background-color:#142943;
-   padding: 20px;
-   color:white;
+    background-color: #142943;
+    padding: 15px 20px;
+    color: white;
 }
+
 nav {
-   display:flex;
-   justify-content:space-between;
-   align-items: center;
-   padding: 10px 20px;
-   background-color:#142943;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 20px;
+    background-color: #142943;
 }
+
 nav ul {
     display: flex;
     list-style: none;
     gap: 25px;
+    flex-wrap: wrap;
 }
 
 nav ul li a {
     text-decoration: none;
     color: white;
+    font-weight: 500;
+    transition: color 0.3s ease;
 }
 
 nav ul li a:hover {
     color: #4da3ff;
-    cursor: pointer;
-    transition: color 0.3s ease;
 }
+
+/* =====================================
+   3. HOMEPAGE HERO SECTION
+===================================== */
+
 .hero {
-    padding: 80px 20px;
-    min-height: 400px;
+    padding: 80px 8%;
+    min-height: 500px;
     display: flex;
-align-items: center;
-justify-content: space-between;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
 }
+
+.hero-content {
+    flex: 1;
+}
+
 .hero-content h1 {
     font-size: 42px;
+    color: #142943;
     margin-bottom: 15px;
 }
+
 .hero-content h2 {
     font-size: 24px;
+    color: #2476c9;
     margin-bottom: 20px;
 }
+
 .hero-content p {
     font-size: 16px;
-    line-height: 1.6;
-    color: #555;
+    line-height: 1.8;
+    color: #555555;
     max-width: 550px;
+    margin-bottom: 25px;
 }
+
 .hero-button {
     display: inline-block;
     background-color: #2563eb;
     color: white;
     padding: 12px 25px;
     text-decoration: none;
-    border-radius: 5px;
-}.hero-button {
-    display: inline-block;
-    background-color: #2563eb;
-    color: white;
-    padding: 12px 25px;
-    text-decoration: none;
-    border-radius: 5px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
 }
+
+.hero-button:hover {
+    background-color: #142943;
+    transform: translateY(-3px);
+}
+
+/* Profile image */
+
+.hero-image {
+    flex: 1;
+    text-align: center;
+}
+
 .hero-image img {
     width: 100%;
     max-width: 400px;
     height: auto;
-    display: block;
+    display: inline-block;
+
+    /* Slightly rounded image */
+    border-radius: 22px;
+
+    /* Soft shadow */
+    box-shadow: 0 10px 25px rgba(20, 41, 67, 0.15);
+
+    object-fit: cover;
 }
-@media (max-width:768px){
-    .hero{
-        flex-direction: column;
-        text-aline:center;
-    }
-}
-.student-footer {
-    background-color: #142943;
-    color: white;
+
+/* =====================================
+   4. ABOUT PAGE
+===================================== */
+
+.about {
+    padding: 70px 20px;
+    max-width: 1000px;
+    margin: auto;
     text-align: center;
-    padding: 25px;
-    line-height: 1.8;
 }
-.about{
-    padding: 60px 20px;
-    max-width: 900px;
-    margin:  auto;
-    text-align: center;
-}
-.about h2{
+
+.about h2 {
     font-size: 32px;
     margin-bottom: 20px;
-    color:#142943;
+    color: #142943;
 }
-.about p{
+
+.about p {
     font-size: 18px;
-    line-height: 1.7;
-    color: #555;
+    line-height: 1.8;
+    color: #555555;
 }
+
 .about-details {
     display: flex;
     justify-content: space-between;
@@ -106,20 +165,34 @@ justify-content: space-between;
 
 .about-card {
     flex: 1;
-    padding: 25px;
+    padding: 30px;
     background-color: #f4f6f9;
-    border-radius: 10px;
+    border-radius: 12px;
+    border: 1px solid #e2e7ed;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
 }
-@media (max-width: 768px) {
-    .about-details {
-        flex-direction: column;
-    }
+
+.about-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
+
+/* =====================================
+   5. SKILLS PAGE
+===================================== */
+
 .skills {
-    padding: 60px 20px;
-    max-width: 900px;
+    padding: 70px 20px;
+    max-width: 1000px;
     margin: auto;
     text-align: center;
+}
+
+.skills h2 {
+    font-size: 32px;
+    color: #142943;
+    margin-bottom: 15px;
 }
 
 .skills-container {
@@ -131,18 +204,26 @@ justify-content: space-between;
 
 .skill-card {
     background-color: #f4f6f9;
-    padding: 25px;
-    border-radius: 10px;
-}
-@media (max-width: 768px) {
-    .skills-container {
-        grid-template-columns: 1fr;
-    }
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e2e7ed;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
-/* =========================
-   PROJECTS PAGE
-========================= */
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.skill-card h3 {
+    color: #142943;
+    margin-bottom: 12px;
+}
+
+/* =====================================
+   6. PROJECTS PAGE
+===================================== */
 
 .projects {
     padding: 70px 20px;
@@ -164,20 +245,16 @@ justify-content: space-between;
 .projects-heading p {
     font-size: 17px;
     line-height: 1.7;
-    color: #555;
+    color: #555555;
     max-width: 650px;
     margin: auto;
 }
-
-/* Project cards layout */
 
 .projects-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 30px;
 }
-
-/* Individual project card */
 
 .project-card {
     background-color: #f4f6f9;
@@ -193,14 +270,10 @@ justify-content: space-between;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
 }
 
-/* Project icon */
-
 .project-icon {
     font-size: 35px;
     margin-bottom: 20px;
 }
-
-/* Project title */
 
 .project-card h3 {
     font-size: 22px;
@@ -208,16 +281,12 @@ justify-content: space-between;
     margin-bottom: 15px;
 }
 
-/* Project description */
-
 .project-card p {
     font-size: 16px;
     line-height: 1.7;
-    color: #555;
+    color: #555555;
     margin-bottom: 20px;
 }
-
-/* Technology tags */
 
 .project-tech {
     display: flex;
@@ -235,8 +304,6 @@ justify-content: space-between;
     font-weight: bold;
 }
 
-/* GitHub/source code link */
-
 .project-link {
     display: inline-block;
     color: #2476c9;
@@ -249,36 +316,9 @@ justify-content: space-between;
     color: #142943;
 }
 
-/* Footer */
-
-.projects-footer {
-    background-color: #142943;
-    color: white;
-    text-align: center;
-    padding: 20px;
-}
-
-/* Responsive design */
-
-@media (max-width: 768px) {
-
-    .projects-container {
-        grid-template-columns: 1fr;
-    }
-
-    .projects-heading h2 {
-        font-size: 30px;
-    }
-
-    .project-card {
-        padding: 25px;
-    }
-
-}
-
-/* =========================
-   CONTACT PAGE
-========================= */
+/* =====================================
+   7. CONTACT PAGE
+===================================== */
 
 .contact {
     padding: 70px 20px;
@@ -298,7 +338,7 @@ justify-content: space-between;
 }
 
 .contact-heading p {
-    color: #555;
+    color: #555555;
     font-size: 17px;
     line-height: 1.6;
 }
@@ -314,6 +354,7 @@ justify-content: space-between;
     background-color: #f4f6f9;
     padding: 30px;
     border-radius: 12px;
+    border: 1px solid #e2e7ed;
 }
 
 .contact-info h3,
@@ -326,7 +367,7 @@ justify-content: space-between;
 .contact-info p {
     margin-bottom: 20px;
     line-height: 1.7;
-    color: #555;
+    color: #555555;
 }
 
 .contact-info a {
@@ -353,10 +394,17 @@ justify-content: space-between;
 .contact-form textarea {
     padding: 12px;
     margin-bottom: 20px;
-    border: 1px solid #ccc;
+    border: 1px solid #cccccc;
     border-radius: 6px;
     font-size: 15px;
     font-family: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #2476c9;
+    box-shadow: 0 0 0 3px rgba(36, 118, 201, 0.12);
 }
 
 .contact-form textarea {
@@ -378,16 +426,91 @@ justify-content: space-between;
     background-color: #2476c9;
 }
 
+/* =====================================
+   8. FOOTERS
+===================================== */
+
+.student-footer,
+.projects-footer,
 .contact-footer {
     background-color: #142943;
     color: white;
     text-align: center;
-    padding: 20px;
+    padding: 25px;
+    line-height: 1.8;
 }
 
-/* Responsive design */
+/* =====================================
+   9. RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 768px) {
+
+    /* Navigation */
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* Homepage */
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-content h2 {
+        font-size: 21px;
+    }
+
+    .hero-image img {
+        max-width: 320px;
+    }
+
+    /* About */
+
+    .about-details {
+        flex-direction: column;
+    }
+
+    /* Skills */
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* Projects */
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .projects-heading h2 {
+        font-size: 30px;
+    }
+
+    .project-card {
+        padding: 25px;
+    }
+
+    /* Contact */
+
     .contact-container {
         grid-template-columns: 1fr;
     }
